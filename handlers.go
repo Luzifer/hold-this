@@ -109,19 +109,26 @@ func handlePut(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	out, err := os.Create(f) //#nosec:G304 // intended to write given file
+	out, err := os.CreateTemp(path.Dir(f), ".upload-*")
 	if err != nil {
-		genericHTTPError(w, reqID, err, "creating file")
+		genericHTTPError(w, reqID, err, "creating temporary file")
 		return
 	}
 	defer func() {
-		if err := out.Close(); err != nil {
-			logrus.WithError(err).Error("closing file in PUT request")
+		if err := os.Remove(out.Name()); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			logrus.WithField("req_id", reqID).WithError(err).Error("removing temporary file")
 		}
 	}()
 
-	if _, err = io.Copy(out, r.Body); err != nil {
-		genericHTTPError(w, reqID, err, "copying file contents")
+	_, copyErr := io.Copy(out, r.Body)
+	closeErr := out.Close()
+	if err = errors.Join(copyErr, closeErr); err != nil {
+		genericHTTPError(w, reqID, err, "writing temp file")
+		return
+	}
+
+	if err = os.Rename(out.Name(), f); err != nil {
+		genericHTTPError(w, reqID, err, "replacing file")
 		return
 	}
 
