@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/Luzifer/go_helpers/http v0.12.12
-	github.com/Luzifer/rconfig/v2 v2.6.3
+	github.com/Luzifer/rconfig/v2 v2.6.4
 	github.com/gofrs/uuid v4.4.0+incompatible
 	github.com/gorilla/mux v1.8.1
 	github.com/sirupsen/logrus v1.10.2
@@ -13,8 +13,8 @@ require (
 require (
 	github.com/Luzifer/go_helpers/accesslogger v0.1.2 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
-	github.com/spf13/pflag v1.0.10 // indirect
-	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	github.com/spf13/pflag v1.1.0 // indirect
+	go.yaml.in/yaml/v4 v4.0.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
 	gopkg.in/validator.v2 v2.0.1 // indirect
 )
